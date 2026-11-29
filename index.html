@@ -5,178 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>24 días de amor | Para Geral</title>
-<meta name="theme-color" content="#173b32">
+<meta name="theme-color" content="#fffaf5">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
-
-/* ===== CHRISTMAS LOVE GARDEN ===== */
-
-body {
-  background:
-    radial-gradient(ellipse at 10% 5%, #f8e5e7 0%, transparent 35%),
-    radial-gradient(ellipse at 90% 15%, #e3eee2 0%, transparent 35%),
-    linear-gradient(145deg, #fffaf5, #f9eeee 55%, #eef3e9);
-  color: #765760;
-}
-
-header {
-  position: relative;
-  padding-top: 75px;
-}
-
-.eyebrow {
-  color: #b58b69;
-  letter-spacing: 4px;
-}
-
-h1 {
-  color: #946875;
-}
-
-h1 span {
-  color: #c68d9c;
-}
-
-.dedication {
-  color: #947780;
-}
-
-.ornament {
-  color: #c79a75;
-}
-
-.intro {
-  background: rgba(255,255,255,.78);
-  color: #80616a;
-  border: 1px solid #e8c9ca;
-  box-shadow: 0 12px 35px rgba(174,127,137,.10);
-}
-
-.intro .heart {
-  color: #ce8294;
-}
-
-.calendar {
-  position: relative;
-}
-
-.section-title {
-  color: #956a76;
-}
-
-.section-subtitle {
-  color: #a58b85;
-}
-
-.day {
-  background: linear-gradient(145deg,#f4dce0,#efd0d7);
-  border: 1px solid #dfb7bb;
-  color: #815966;
-  box-shadow: 0 5px 15px rgba(170,119,130,.10);
-}
-
-.day .number {
-  color: #a56e7b;
-}
-
-.day:hover:not(:disabled) {
-  background: linear-gradient(145deg,#e9c1ca,#d9a8b6);
-  transform: translateY(-5px) rotate(-1deg);
-}
-
-.day:disabled {
-  background: #edf0e8;
-  border-color: #d6dfd1;
-  opacity: .75;
-}
-
-.day.opened {
-  background: linear-gradient(145deg,#f4dce0,#efd0d7);
-}
-
-.progress {
-  color: #987d80;
-}
-
-.progress-track {
-  background: #eadde0;
-}
-
-.progress-fill {
-  background: #c99a83;
-}
-
-footer {
-  color: #9c8283;
-  border-color: #e8d4d1;
-}
-
-footer span {
-  color: #c98a9b;
-}
-
-.modal {
-  background: rgba(79,57,65,.55);
-  backdrop-filter: blur(5px);
-}
-
-.modal-box {
-  background: #fffaf5;
-  border: 1px solid #ecd5cf;
-  box-shadow: 0 15px 50px rgba(80,50,55,.16);
-}
-
-.modal-box h2 {
-  color: #b57887;
-}
-
-.modal-box p {
-  color: #765e61;
-}
-
-.modal-icon {
-  color: #c58b96;
-}
-
-.close {
-  color: #b17b83;
-}
-
-.note {
-  color: #b58b69;
-}
-
-/* Decoración floral y navideña */
-
-.decor-strip {
-  max-width: 750px;
-  margin: -12px auto 28px;
-  padding: 0 15px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(12px,4vw,35px);
-  font-size: clamp(19px,4vw,27px);
-  color: #bd8d91;
-}
-
-.decor-strip span:nth-child(even) {
-  font-size: .7em;
-}
-
-.flake {
-  color: #d4b5b7;
-  opacity: .65;
-}
-
-@media(max-width:550px) {
-  .decor-strip {
-    gap: 13px;
-  }
-}
 <style>
 :root {
   --green:#173b32;
@@ -192,8 +26,7 @@ body {
   margin:0;
   min-height:100vh;
   color:var(--cream);
-  background:
-    radial-gradient(ellipse at top, #285344 0%, var(--green) 65%);
+  background:radial-gradient(ellipse at top, #285344 0%, var(--green) 65%);
   font-family:'Montserrat',sans-serif;
 }
 
@@ -461,12 +294,137 @@ footer span { color:var(--gold); }
   font-size:11px;
 }
 
+/* ===== CHRISTMAS LOVE GARDEN ===== */
+
+body {
+  background:
+    radial-gradient(ellipse at 10% 5%, #f8e5e7 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 15%, #e3eee2 0%, transparent 35%),
+    linear-gradient(145deg, #fffaf5, #f9eeee 55%, #eef3e9);
+  color:#765760;
+}
+
+header {
+  position:relative;
+  padding-top:75px;
+}
+
+.eyebrow {
+  color:#b58b69;
+  letter-spacing:4px;
+}
+
+h1 { color:#946875; }
+h1 span { color:#c68d9c; }
+
+.dedication { color:#947780; }
+.ornament { color:#c79a75; }
+
+.intro {
+  background:rgba(255,255,255,.78);
+  color:#80616a;
+  border:1px solid #e8c9ca;
+  box-shadow:0 12px 35px rgba(174,127,137,.10);
+}
+
+.intro .heart { color:#ce8294; }
+
+.calendar { position:relative; }
+
+.section-title { color:#956a76; }
+.section-subtitle { color:#a58b85; }
+
+.day {
+  background:linear-gradient(145deg,#f4dce0,#efd0d7);
+  border:1px solid #dfb7bb;
+  color:#815966;
+  box-shadow:0 5px 15px rgba(170,119,130,.10);
+}
+
+.day .number { color:#a56e7b; }
+
+.day:hover:not(:disabled) {
+  background:linear-gradient(145deg,#e9c1ca,#d9a8b6);
+  transform:translateY(-5px) rotate(-1deg);
+}
+
+.day:disabled {
+  background:#edf0e8;
+  border-color:#d6dfd1;
+  opacity:.75;
+}
+
+.day.opened {
+  background:linear-gradient(145deg,#f4dce0,#efd0d7);
+}
+
+.progress { color:#987d80; }
+.progress-track { background:#eadde0; }
+.progress-fill { background:#c99a83; }
+
+footer {
+  color:#9c8283;
+  border-color:#e8d4d1;
+}
+
+footer span { color:#c98a9b; }
+
+.modal {
+  background:rgba(79,57,65,.55);
+  backdrop-filter:blur(5px);
+}
+
+.modal-box {
+  background:#fffaf5;
+  border:1px solid #ecd5cf;
+  box-shadow:0 15px 50px rgba(80,50,55,.16);
+}
+
+.modal-box h2 { color:#b57887; }
+.modal-box p { color:#765e61; }
+.modal-icon { color:#c58b96; }
+.close { color:#b17b83; }
+.note { color:#b58b69; }
+
+/* Decoración floral y navideña */
+
+.decor-strip {
+  max-width:750px;
+  margin:-12px auto 28px;
+  padding:0 15px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(12px,4vw,35px);
+  font-size:clamp(19px,4vw,27px);
+  color:#bd8d91;
+}
+
+.decor-strip span:nth-child(even) {
+  font-size:.7em;
+}
+
+.flake {
+  color:#d4b5b7;
+  opacity:.65;
+}
+
 @media(max-width:550px) {
-  .grid { grid-template-columns:repeat(3,1fr); gap:9px; }
+  .grid {
+    grid-template-columns:repeat(3,1fr);
+    gap:9px;
+  }
+
   .day { min-height:100px; }
   .day .number { font-size:28px; }
   header { padding-top:45px; }
-  .intro { margin:20px 16px 40px; padding:22px; }
+
+  .intro {
+    margin:20px 16px 40px;
+    padding:22px;
+  }
+
+  .decor-strip { gap:13px; }
 }
 </style>
 </head>
