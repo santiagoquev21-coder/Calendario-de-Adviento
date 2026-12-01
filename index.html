@@ -1,854 +1,185 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>24 días de amor | Para Geral</title>
 <meta name="theme-color" content="#fffaf5">
-
+<meta name="description" content="24 pequeñas sorpresas hechas con amor para Geral.">
+<title>24 días de amor | Para Geral</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --green:#173b32;
-  --green2:#245344;
-  --red:#963e4b;
-  --gold:#d9b875;
-  --cream:#fff8ed;
-}
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  min-height:100vh;
-  color:var(--cream);
-  background:radial-gradient(ellipse at top, #285344 0%, var(--green) 65%);
-  font-family:'Montserrat',sans-serif;
-}
-
-.snow {
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-  pointer-events:none;
-  z-index:5;
-}
-
-.flake {
-  position:absolute;
-  top:-25px;
-  color:white;
-  opacity:.55;
-  animation:fall linear infinite;
-}
-
-@keyframes fall {
-  to { transform:translateY(110vh) rotate(360deg); }
-}
-
-header {
-  text-align:center;
-  padding:65px 18px 25px;
-}
-
-.eyebrow {
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:4px;
-  text-transform:uppercase;
-}
-
-h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(40px,7vw,68px);
-  font-weight:500;
-  margin:18px 0 8px;
-}
-
-h1 span { color:var(--gold); }
-
-.dedication {
-  color:#f1dfca;
-  font-family:'Playfair Display',serif;
-  font-size:18px;
-  font-style:italic;
-  line-height:1.8;
-}
-
-.ornament {
-  color:var(--gold);
-  font-size:25px;
-  margin:22px 0;
-}
-
-.intro {
-  max-width:580px;
-  margin:20px auto 45px;
-  padding:27px;
-  text-align:center;
-  line-height:1.9;
-  font-family:'Playfair Display',serif;
-  font-size:17px;
-  color:#fff4e5;
-  background:rgba(255,255,255,.065);
-  border:1px solid rgba(217,184,117,.5);
-  border-radius:16px;
-  box-shadow:0 12px 35px rgba(0,0,0,.12);
-}
-
-.intro .heart {
-  color:#ef8a9a;
-  font-size:22px;
-}
-
-.calendar {
-  max-width:880px;
-  margin:auto;
-  padding:0 20px 65px;
-}
-
-.section-title {
-  text-align:center;
-  font-family:'Playfair Display',serif;
-  font-size:29px;
-}
-
-.section-subtitle {
-  text-align:center;
-  color:#e4d3bc;
-  font-size:12px;
-  line-height:1.8;
-  margin:10px 0 30px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
-}
-
-.day {
-  min-height:120px;
-  border:1px solid var(--gold);
-  border-radius:13px;
-  background:linear-gradient(145deg,#70414a,#512f39);
-  color:white;
-  cursor:pointer;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  transition:.25s;
-  font-family:'Montserrat',sans-serif;
-  box-shadow:0 5px 15px rgba(0,0,0,.12);
-}
-
-.day:hover:not(:disabled) {
-  transform:translateY(-5px);
-  background:linear-gradient(145deg,#9c5360,#713744);
-}
-
-.day:disabled {
-  cursor:not-allowed;
-  background:rgba(255,255,255,.07);
-  border-color:rgba(217,184,117,.35);
-  opacity:.7;
-}
-
-.day .number {
-  font-family:'Playfair Display',serif;
-  color:var(--gold);
-  font-size:34px;
-}
-
-.day .status { font-size:10px; }
-
-.day.opened { background:linear-gradient(145deg,#70414a,#512f39); }
-
-.progress {
-  max-width:420px;
-  margin:28px auto 0;
-  text-align:center;
-  font-size:11px;
-  color:#e7d7c1;
-}
-
-.progress-track {
-  height:5px;
-  margin-top:10px;
-  border-radius:10px;
-  background:rgba(255,255,255,.15);
-  overflow:hidden;
-}
-
-.progress-fill {
-  height:100%;
-  width:0;
-  background:var(--gold);
-  transition:width .3s;
-}
-
-footer {
-  border-top:1px solid rgba(217,184,117,.25);
-  text-align:center;
-  padding:30px 15px;
-  color:#dfcfbd;
-  font-size:11px;
-  line-height:2;
-}
-
-footer span { color:var(--gold); }
-
-.modal {
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.78);
-  z-index:20;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-}
-
-.modal.show { display:flex; }
-
-.modal-box {
-  position:relative;
-  background:var(--cream);
-  color:#40382f;
-  border-radius:18px;
-  max-width:500px;
-  width:100%;
-  padding:35px 25px;
-  text-align:center;
-  max-height:88vh;
-  overflow-y:auto;
-  animation:appear .25s ease;
-}
-
-@keyframes appear {
-  from { opacity:0; transform:translateY(15px); }
-  to { opacity:1; transform:translateY(0); }
-}
-
-.modal-box h2 {
-  font-family:'Playfair Display',serif;
-  color:var(--red);
-  font-size:29px;
-}
-
-.modal-box p {
-  font-family:'Playfair Display',serif;
-  font-size:16px;
-  line-height:1.9;
-  white-space:pre-line;
-}
-
-.modal-icon { font-size:42px; }
-
-.close {
-  position:absolute;
-  right:15px;
-  top:10px;
-  background:none;
-  border:0;
-  color:#72534a;
-  font-size:27px;
-  cursor:pointer;
-}
-
-.surprise-image {
-  width:100%;
-  max-height:300px;
-  object-fit:contain;
-  border-radius:12px;
-  margin-top:15px;
-}
-
-.surprise-video {
-  width:100%;
-  max-height:300px;
-  border-radius:12px;
-  margin-top:15px;
-}
-
-.song-link {
-  display:inline-block;
-  margin-top:12px;
-  padding:12px 20px;
-  background:var(--red);
-  color:white;
-  border-radius:9px;
-  text-decoration:none;
-  font-size:13px;
-}
-
-.note {
-  margin-top:18px;
-  color:#917c69;
-  font-size:11px;
-}
-
-/* ===== CHRISTMAS LOVE GARDEN ===== */
-
-body {
-  background:
-    radial-gradient(ellipse at 10% 5%, #f8e5e7 0%, transparent 35%),
-    radial-gradient(ellipse at 90% 15%, #e3eee2 0%, transparent 35%),
-    linear-gradient(145deg, #fffaf5, #f9eeee 55%, #eef3e9);
-  color:#765760;
-}
-
-header {
-  position:relative;
-  padding-top:75px;
-}
-
-.eyebrow {
-  color:#b58b69;
-  letter-spacing:4px;
-}
-
-h1 { color:#946875; }
-h1 span { color:#c68d9c; }
-
-.dedication { color:#947780; }
-.ornament { color:#c79a75; }
-
-.intro {
-  background:rgba(255,255,255,.78);
-  color:#80616a;
-  border:1px solid #e8c9ca;
-  box-shadow:0 12px 35px rgba(174,127,137,.10);
-}
-
-.intro .heart { color:#ce8294; }
-
-.calendar { position:relative; }
-
-.section-title { color:#956a76; }
-.section-subtitle { color:#a58b85; }
-
-.day {
-  background:linear-gradient(145deg,#f4dce0,#efd0d7);
-  border:1px solid #dfb7bb;
-  color:#815966;
-  box-shadow:0 5px 15px rgba(170,119,130,.10);
-}
-
-.day .number { color:#a56e7b; }
-
-.day:hover:not(:disabled) {
-  background:linear-gradient(145deg,#e9c1ca,#d9a8b6);
-  transform:translateY(-5px) rotate(-1deg);
-}
-
-.day:disabled {
-  background:#edf0e8;
-  border-color:#d6dfd1;
-  opacity:.75;
-}
-
-.day.opened {
-  background:linear-gradient(145deg,#f4dce0,#efd0d7);
-}
-
-.progress { color:#987d80; }
-.progress-track { background:#eadde0; }
-.progress-fill { background:#c99a83; }
-
-footer {
-  color:#9c8283;
-  border-color:#e8d4d1;
-}
-
-footer span { color:#c98a9b; }
-
-.modal {
-  background:rgba(79,57,65,.55);
-  backdrop-filter:blur(5px);
-}
-
-.modal-box {
-  background:#fffaf5;
-  border:1px solid #ecd5cf;
-  box-shadow:0 15px 50px rgba(80,50,55,.16);
-}
-
-.modal-box h2 { color:#b57887; }
-.modal-box p { color:#765e61; }
-.modal-icon { color:#c58b96; }
-.close { color:#b17b83; }
-.note { color:#b58b69; }
-
-/* Decoración floral y navideña */
-
-.decor-strip {
-  max-width:750px;
-  margin:-12px auto 28px;
-  padding:0 15px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:clamp(12px,4vw,35px);
-  font-size:clamp(19px,4vw,27px);
-  color:#bd8d91;
-}
-
-.decor-strip span:nth-child(even) {
-  font-size:.7em;
-}
-
-.flake {
-  color:#d4b5b7;
-  opacity:.65;
-}
-
-@media(max-width:550px) {
-  .grid {
-    grid-template-columns:repeat(3,1fr);
-    gap:9px;
-  }
-
-  .day { min-height:100px; }
-  .day .number { font-size:28px; }
-  header { padding-top:45px; }
-
-  .intro {
-    margin:20px 16px 40px;
-    padding:22px;
-  }
-
-  .decor-strip { gap:13px; }
-}
+:root{--rose:#c68d9c;--rose-dark:#946875;--sage:#dfe9dc;--cream:#fffaf5;--gold:#c99a83;--ink:#765760}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Montserrat,sans-serif;background:radial-gradient(ellipse at 10% 5%,#f8e5e7 0%,transparent 35%),radial-gradient(ellipse at 90% 15%,#e3eee2 0%,transparent 35%),linear-gradient(145deg,#fffaf5,#f9eeee 55%,#eef3e9)}
+.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.flake{position:absolute;top:-25px;color:#d4b5b7;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.decor-strip{max-width:750px;margin:20px auto 0;padding:0 15px;display:flex;justify-content:center;align-items:center;gap:clamp(12px,4vw,35px);font-size:clamp(19px,4vw,27px);color:#bd8d91}
+.decor-strip span:nth-child(even){font-size:.7em}
+header{text-align:center;padding:42px 18px 20px}
+.eyebrow{color:#b58b69;font-size:10px;letter-spacing:4px;text-transform:uppercase}
+h1{font-family:"Playfair Display",serif;font-size:clamp(40px,7vw,68px);font-weight:500;color:var(--rose-dark);margin:18px 0 8px}
+h1 span{color:var(--rose)}
+.dedication{color:#947780;font-family:"Playfair Display",serif;font-size:18px;font-style:italic;line-height:1.8}
+.ornament{color:var(--gold);font-size:25px;margin:18px 0}
+.intro{max-width:590px;margin:16px auto 42px;padding:27px;text-align:center;line-height:1.9;font-family:"Playfair Display",serif;font-size:17px;color:#80616a;background:rgba(255,255,255,.82);border:1px solid #e8c9ca;border-radius:20px;box-shadow:0 12px 35px rgba(174,127,137,.10)}
+.intro .heart{color:#ce8294;font-size:22px}
+.calendar{max-width:900px;margin:auto;padding:0 20px 65px}
+.section-title{text-align:center;font-family:"Playfair Display",serif;font-size:29px;color:#956a76}
+.section-subtitle{text-align:center;color:#a58b85;font-size:12px;line-height:1.8;margin:10px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.day{min-height:125px;border:1px solid #dfb7bb;border-radius:16px;background:linear-gradient(145deg,#f8e7e9,#efd0d7);color:#815966;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:.25s;font-family:Montserrat,sans-serif;box-shadow:0 5px 15px rgba(170,119,130,.10);position:relative;overflow:hidden}
+.day:before{content:"✧";position:absolute;right:11px;top:7px;color:#c99a83;font-size:15px;opacity:.8}
+.day:hover:not(:disabled){background:linear-gradient(145deg,#f1d4da,#dfb4c0);transform:translateY(-5px) rotate(-1deg)}
+.day:disabled{cursor:not-allowed;background:#edf0e8;border-color:#d6dfd1;opacity:.78}
+.day .number{font-family:"Playfair Display",serif;color:#a56e7b;font-size:34px}
+.day .status{font-size:10px}
+.day.opened{background:linear-gradient(145deg,#f4dce0,#efd0d7)}
+.progress{max-width:420px;margin:28px auto 0;text-align:center;font-size:11px;color:#987d80}
+.progress-track{height:5px;margin-top:10px;border-radius:10px;background:#eadde0;overflow:hidden}
+.progress-fill{height:100%;width:0;background:#c99a83;transition:width .3s}
+footer{border-top:1px solid #e8d4d1;text-align:center;padding:30px 15px;color:#9c8283;font-size:11px;line-height:2}
+footer span{color:#c98a9b}
+.modal{position:fixed;inset:0;background:rgba(79,57,65,.58);backdrop-filter:blur(5px);z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.modal-box{position:relative;background:#fffaf5;color:#40382f;border:1px solid #ecd5cf;border-radius:22px;max-width:560px;width:100%;padding:34px 25px 28px;text-align:center;max-height:90vh;overflow-y:auto;box-shadow:0 15px 50px rgba(80,50,55,.16);animation:appear .25s ease}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.modal-box h2{font-family:"Playfair Display",serif;color:#b57887;font-size:clamp(24px,5vw,30px);margin:12px 25px 12px}
+.modal-box p{font-family:"Playfair Display",serif;font-size:16px;line-height:1.9;color:#765e61;white-space:pre-line;margin:12px 0}
+.modal-icon{font-size:42px;color:#c58b96}
+.close{position:absolute;right:14px;top:9px;background:none;border:0;color:#b17b83;font-size:29px;cursor:pointer}
+.surprise-image{display:block;width:auto;max-width:100%;max-height:360px;object-fit:contain;border-radius:8px;margin:18px auto 0}
+.polaroid{display:inline-block;background:white;padding:10px 10px 34px;box-shadow:0 7px 22px rgba(100,65,70,.17);transform:rotate(-1deg);margin:18px auto 5px;max-width:100%}
+.polaroid img{display:block;max-width:min(100%,390px);max-height:360px;object-fit:contain;border-radius:2px}
+.polaroid-caption{font-family:"Playfair Display",serif;color:#987780;font-style:italic;margin-top:9px;font-size:14px}
+.surprise-video{width:100%;max-height:350px;border-radius:13px;margin-top:16px;background:#f1e6e4}
+.song-link{display:inline-block;margin:14px 6px 5px;padding:12px 20px;background:#b57887;color:white;border-radius:22px;text-decoration:none;font-size:13px;box-shadow:0 5px 14px rgba(181,120,135,.18)}
+.qr-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:7px;margin:14px 8px 0;padding:12px;background:white;border:1px solid #ecd5cf;border-radius:14px}
+.qr-wrap img{width:142px;height:142px;image-rendering:auto}
+.qr-wrap small{font-size:11px;color:#987780}
+.note{margin-top:18px;color:#b58b69;font-size:11px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(3,1fr);gap:9px}.day{min-height:104px}.day .number{font-size:29px}header{padding-top:30px}.intro{margin:16px 16px 35px;padding:22px}.decor-strip{gap:13px}.modal-box{padding:30px 18px 24px}.qr-wrap img{width:125px;height:125px}}
+@media(max-width:360px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-
 <body>
-
-<div class="snow" id="snow"></div>
-
-<div class="decor-strip" aria-label="Decoración navideña">
-  <span>🌷</span>
-  <span>✧</span>
-  <span>🎀</span>
-  <span>🦌</span>
-  <span>✧</span>
-  <span>🎁</span>
-  <span>🌷</span>
-</div>
-
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="decor-strip" aria-label="Decoración navideña"><span>🌷</span><span>✧</span><span>🎀</span><span>🦌</span><span>✧</span><span>🎁</span><span>🌷</span></div>
 <header>
   <div class="eyebrow">Un regalo hecho con amor</div>
-
   <h1>24 días de <span>amor</span></h1>
-
-  <div class="dedication">
-    Para Geral,<br>
-    mi amor, mi vida, mi princesa y mis ojitos...
-  </div>
-
+  <div class="dedication">Para Geral,<br>mi amor, mi vida, mi princesa y mis ojitos...</div>
   <div class="ornament">✦ ❄ ✦</div>
-
-  <p class="dedication">
-    Este diciembre tiene algo especial para ti.
-  </p>
+  <p class="dedication">Este diciembre tiene algo especial para ti.</p>
 </header>
-
 <section class="intro">
   Quería regalarte algo diferente.<br><br>
-
-  Por eso preparé 24 pequeñas sorpresas,
-  una para cada día de diciembre.<br><br>
-
-  Algunas te harán sonreír, otras quizás te emocionen
-  y otras te recordarán nuestros momentos juntos.<br><br>
-
-  Espero que cada una te recuerde lo mucho
-  que significas para mí.<br><br>
-
+  Por eso preparé 24 pequeñas sorpresas, una para cada día de diciembre.<br><br>
+  Algunas te harán sonreír, otras quizás te emocionen y otras te recordarán nuestros momentos juntos.<br><br>
+  Espero que cada una te recuerde lo mucho que significas para mí.<br><br>
   <span class="heart">♥</span>
 </section>
-
 <main class="calendar">
   <div class="section-title">Nuestro pequeño diciembre</div>
-
-  <div class="section-subtitle">
-    24 días, 24 sorpresas y un montón de cariño.<br>
-    Cada regalo tiene algo preparado especialmente para ti.
-  </div>
-
+  <div class="section-subtitle">24 días, 24 sorpresas y un montón de cariño.<br>Cada regalo tiene algo preparado especialmente para ti.</div>
   <div class="grid" id="calendar"></div>
-
-  <div class="progress">
-    <span id="progressText">0 de 24 regalos disponibles</span>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-  </div>
+  <div class="progress"><span id="progressText">0 de 24 regalos disponibles</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
 </main>
-
-<footer>
-  Hecho con todo mi <span>♥</span> para Geral.
-  <br>
-  Un pequeño mundo creado solamente para ti.
-  <br>
-  Diciembre 2026
-</footer>
-
-<div class="modal" id="modal">
+<footer>Hecho con todo mi <span>♥</span> para Geral.<br>Un pequeño mundo creado solamente para ti.<br>Diciembre 2026</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
-    <button class="close" onclick="closeModal()" aria-label="Cerrar">×</button>
+    <button class="close" id="closeButton" aria-label="Cerrar">×</button>
     <div class="modal-icon" id="modalIcon">🎁</div>
     <h2 id="modalTitle"></h2>
     <div id="modalContent"></div>
     <div class="note">Con mucho cariño, para ti. ❤️</div>
   </div>
 </div>
-
 <script>
-// =====================================
-// CONFIGURACIÓN DEL CALENDARIO
-// =====================================
-
-// Durante la personalización mantenemos true.
-// Antes de compartir el regalo, cambiaremos a false.
+// CONFIGURACIÓN: deja MODO_PRUEBA en true mientras revisas.
+// Antes de compartir el calendario, cambia a false.
 const MODO_PRUEBA = true;
-
 const ANIO = 2026;
-
-// =====================================
-// LAS 24 SORPRESAS
-// Los textos y archivos se personalizarán.
-// =====================================
+const SPOTIFY_PLAYLIST = "https://open.spotify.com/playlist/1owi4izw670AsXQDFw2lXv";
 
 const surprises = [
-  {
-    icon:"💌",
-    title:"Una carta para ti",
-    type:"letter",
-    text:"Mi amor, hoy comienza algo que preparé con muchísimo cariño. Quiero que durante estos 24 días encuentres pequeños detalles que te recuerden lo especial que eres para mí."
-  },
-  {
-    icon:"📸",
-    title:"Un recuerdo nuestro",
-    type:"photo",
-    text:"Aquí guardaremos una fotografía de uno de nuestros momentos favoritos.",
-    image:""
-  },
-  {
-    icon:"🎵",
-    title:"Una canción para ti",
-    type:"song",
-    text:"Hay canciones que nos hacen pensar en alguien especial. Hoy quiero compartir una de ellas contigo.",
-    link:""
-  },
-  {
-    icon:"❤️",
-    title:"Una razón para amarte",
-    type:"letter",
-    text:"Porque tienes una forma muy especial de hacer que hasta los días más sencillos se conviertan en momentos bonitos."
-  },
-  {
-    icon:"🎬",
-    title:"Un video especial",
-    type:"video",
-    text:"Hoy quiero regalarte un pequeño video hecho especialmente para ti.",
-    video:""
-  },
-  {
-    icon:"💌",
-    title:"Lo que quiero decirte",
-    type:"letter",
-    text:"A veces no encuentro las palabras exactas para expresar todo lo que siento, pero quiero que sepas que me hace muy feliz compartir mi vida contigo."
-  },
-  {
-    icon:"📸",
-    title:"Un instante bonito",
-    type:"photo",
-    text:"Una fotografía más para guardar entre nuestros recuerdos.",
-    image:""
-  },
-  {
-    icon:"🎁",
-    title:"Una pequeña sorpresa",
-    type:"letter",
-    text:"Hoy solo quiero recordarte que mereces sonrisas, tranquilidad y muchísimas cosas bonitas."
-  },
-  {
-    icon:"🎵",
-    title:"Una melodía especial",
-    type:"song",
-    text:"Esta canción tendrá un lugar especial en nuestro pequeño calendario.",
-    link:""
-  },
-  {
-    icon:"❤️",
-    title:"Lo que más me gusta de ti",
-    type:"letter",
-    text:"Me encanta tu manera de ser, tus detalles, tus ocurrencias y todas esas pequeñas cosas que te hacen ser tú."
-  },
-  {
-    icon:"📸",
-    title:"Nuestro álbum",
-    type:"photo",
-    text:"Cada fotografía guarda una historia que quiero seguir construyendo contigo.",
-    image:""
-  },
-  {
-    icon:"💌",
-    title:"Una promesa",
-    type:"letter",
-    text:"Prometo seguir cuidando los pequeños momentos, valorar tu compañía y hacer todo lo posible por construir recuerdos bonitos a tu lado."
-  },
-  {
-    icon:"🎬",
-    title:"Un mensaje para ti",
-    type:"video",
-    text:"Aquí estará un video que quiero que veas con mucho cariño.",
-    video:""
-  },
-  {
-    icon:"❤️",
-    title:"Gracias por existir",
-    type:"letter",
-    text:"Gracias por llegar a mi vida, por compartir tus momentos conmigo y por hacer que mi mundo tenga un poquito más de alegría."
-  },
-  {
-    icon:"🎵",
-    title:"Una canción con historia",
-    type:"song",
-    text:"Quiero que cuando escuches esta canción también recuerdes un poquito de nosotros.",
-    link:""
-  },
-  {
-    icon:"📸",
-    title:"Un momento inolvidable",
-    type:"photo",
-    text:"Este espacio será para uno de esos recuerdos que merecen quedarse para siempre.",
-    image:""
-  },
-  {
-    icon:"💌",
-    title:"Una carta de amor",
-    type:"letter",
-    text:"Mi princesa, quiero que nunca dudes de lo importante que eres para mí. Me encanta tenerte en mi vida y seguir descubriendo nuevas cosas a tu lado."
-  },
-  {
-    icon:"🎁",
-    title:"Un detalle especial",
-    type:"letter",
-    text:"No todos los regalos necesitan envoltura. A veces, un mensaje sincero puede convertirse en uno de los detalles más bonitos."
-  },
-  {
-    icon:"📸",
-    title:"Un recuerdo favorito",
-    type:"photo",
-    text:"Aquí colocaremos una de esas fotografías que nos hacen sonreír cada vez que las vemos.",
-    image:""
-  },
-  {
-    icon:"🎬",
-    title:"Un pedacito de nosotros",
-    type:"video",
-    text:"Un video para volver a disfrutar de un momento especial.",
-    video:""
-  },
-  {
-    icon:"❤️",
-    title:"Mi lugar favorito",
-    type:"letter",
-    text:"Mi lugar favorito no siempre es un sitio. Muchas veces es simplemente compartir un momento contigo."
-  },
-  {
-    icon:"🎵",
-    title:"Nuestra banda sonora",
-    type:"song",
-    text:"Cada historia tiene su propia música. Quiero que esta canción forme parte de la nuestra.",
-    link:""
-  },
-  {
-    icon:"💌",
-    title:"Antes de Navidad",
-    type:"letter",
-    text:"Ya estamos llegando al final de este pequeño recorrido. Espero que cada sorpresa te haya sacado una sonrisa y te haya hecho sentir muy querida."
-  },
-  {
-    icon:"🎄",
-    title:"Una sorpresa para Geral",
-    type:"final",
-    text:"Mi amor, llegaste al último día de este pequeño calendario, pero no al final de todo lo bonito que quiero compartir contigo. Preparé este espacio para reunir una carta, fotografías, canciones y un mensaje especial. Quiero que sepas que cada detalle fue pensado para ti. Feliz Navidad, mi vida. ❤️",
-    image:"",
-    video:"",
-    link:""
-  }
+ {icon:"📸",title:"Nuestro primer recuerdo juntos",type:"photo",text:"Quería que el primer regalo fuera algo que nos representa de una manera muy nuestra. Nuestra primera foto juntos, o al menos uno de esos primeros recuerdos que guardo con muchísimo cariño. Me encanta pensar en todas las pequeñas cosas que nos han traído hasta aquí. Y sí, hasta nuestros pijamas de dragones tenían que formar parte de esta historia. ❤️",image:"assets/foto-dia-1.png",polaroid:true},
+ {icon:"💌",title:"Una carta para mi princesa",type:"letter",text:"Mi princesa:\n\nQuiero que sepas que me encanta absolutamente todo de ti. Me encanta tu físico, tu sonrisa, tus ojitos, tu forma de ser y hasta esos pequeños detalles que quizás tú no notas, pero que para mí te hacen única.\n\nDesde que llegaste a mi vida, has despertado en mí algo muy bonito. Me haces sentir como un niño pequeño, de esos que se emocionan por cualquier detalle, que sonríen sin darse cuenta y que esperan con ilusión cada nuevo momento. Me has devuelto esa emoción tan bonita de estar enamorado, de querer compartirlo todo con alguien y de encontrar felicidad en las cosas más sencillas. Espero poder hacer que tú sientas lo mismo, ya que esas son mis intenciones contigo amor, hacerte sentir las cosas más bonitas q se puedan.\n\nNo sé si alguna vez te he explicado lo mucho que significas para mí, pero quiero que nunca dudes de lo especial que eres en mi vida.\n\nGracias por ser tú, mi amor. No necesito que seas perfecta, porque para mí lo más bonito es que seas exactamente como eres.\n\nTe amo millones mi amor 💗"},
+ {icon:"🎵",title:"Iris — nuestra canción",type:"song",text:"Hay canciones que simplemente escuchamos y otras que terminan convirtiéndose en recuerdos. Para mí, esta es una de ellas.\n\nCada vez que escucho Iris, inevitablemente pienso en ti y en todo lo bonito que me haces sentir. No sé si alguna canción podría explicar completamente lo que siento por ti, pero esta tiene algo que me hace recordarte de una manera especial.\n\nEspero que cuando la escuches también te acuerdes de mí, de nosotros y de todo lo bonito que todavía nos queda por vivir.\n\nEsta es una de todas las muchas canciones que me recuerda a ti, así que espero que te guste ya que tiene un significado muy bonito.\n\nTe amo, mi ojitos. 💗",link:"https://open.spotify.com/search/Iris%20Goo%20Goo%20Dolls",qr:"assets/qr-iris.png",qrLabel:"Escanea para escuchar Iris"},
+ {icon:"🌷",title:"Mis planes contigo",type:"letter",text:"Mis planes contigo...\n\nNo tienes idea de la cantidad de planes que tengo en mi cabecita y en cuántos de ellos estás tú.\n\nSueño con visitar pueblitos contigo, caminar por lugares bonitos, descubrir nuevos rincones y crear recuerdos que algún día podamos recordar con una enorme sonrisa. También quiero que me enseñes Tumbes, conocer esos lugares que forman parte de ti y descubrirlos a tu lado amor.\n\nSueño con que algún día podamos viajar al extranjero juntos, conocer otros países, vivir nuevas experiencias y tener muchísimas historias que contar.\n\nY si hablamos de sueños más grandes, me ilusiona imaginar nuestra propia casita, ese pequeño espacio que podamos llamar hogar, llenarlo de nuestros detalles, nuestras risas y todo ese amor que nos tenemos.\n\nPero, sobre todo, quiero que ambos podamos superarnos, cumplir nuestras metas, apoyarnos en los días difíciles y celebrar cada logro del otro como si fuera propio.\n\nNo sé cuánto tiempo nos tome cumplir todos estos planes, pero sí sé que me hace mucha ilusión imaginarte a mi lado mientras los vamos haciendo realidad.\n\nPorque no quiero solamente vivir momentos bonitos contigo, quiero construir una historia llena de ellos.\n\nTodavía nos quedan muchísimos lugares por conocer y sueños por cumplir. Te amo mucho mi amor 💗"},
+ {icon:"🎬",title:"Un pedacito de nosotros",type:"video",text:"Hay momentos que merecen volver a vivirse, aunque sea a través de una pantalla. Este videíto es uno de esos recuerdos que quise guardar para ti. ❤️",video:"assets/video-dia-5.mp4"},
+ {icon:"💗",title:"Seis cositas que amo de ti",type:"letter",text:"Amo tus ojitos, porque podría quedarme mirándolos muchísimo tiempo.\n\nAmo tu sonrisa, porque tienes una manera preciosa de alegrarme incluso sin darte cuenta.\n\nAmo tu personalidad y esa forma tan tuya de ser.\n\nAmo cómo me apoyas y cómo estás presente, incluso en los momentos en los que más lo necesito.\n\nAmo nuestras bromas, nuestras pequeñas locuras y todas esas cosas que solo nosotros entendemos.\n\nY amo que seas tú. No hay una sola razón: son muchísimas, y cada día encuentro alguna nueva. 💗"},
+ {icon:"🥹",title:"Dos meses siendo novios",type:"letter",text:"Felices dos meses, mi amor. ❤️\n\nQuizás para algunas personas sea poco tiempo, y sí lo es, pero ambos sabemos que llevamos mucho más tiempo juntitos, mi amor. Estos dos meses tienen un significado muy especial porque son una parte más de todo lo que hemos venido construyendo.\n\nGracias por elegirme, por compartir tus días conmigo, por cada abrazo, cada beso, cada risa y cada pequeño momento que termina siendo enorme para mí.\n\nMe emociona pensar en todo lo que todavía nos falta vivir. No quiero apresurar nada; quiero disfrutar cada pasito, seguir conociéndote y cuidando esto tan bonito que tenemos.\n\nFelices dos meses, mi ojitos. Que sean los primeros de muchísimos recuerdos hermosos. Te amo. 💗"},
+ {icon:"🎧",title:"Nuestra pequeña banda sonora",type:"playlist",text:"Más de 100 canciones, muchísimos sentimientos y un montón de recuerdos.\n\nCada una tiene algo especial, y muchas de ellas me hacen pensar en ti, en nosotros y en todos esos momentos que hemos compartido.\n\nQuizás no todas cuenten nuestra historia de la misma manera, pero cada una tiene un pedacito de lo que siento por ti.\n\nQuiero que puedas escuchar esta playlist cuando me extrañes, cuando estés feliz, cuando quieras recordar algún momento bonito o simplemente cuando tengas ganas de escuchar música.\n\nY quién sabe, quizás con el tiempo agreguemos muchísimas canciones más y sigamos construyendo nuestra propia banda sonora.\n\nTe amo, mi amor. 💗",link:"https://open.spotify.com/playlist/1owi4izw670AsXQDFw2lXv",qr:"assets/qr-playlist.png",qrLabel:"Escanea y escucha nuestra playlist"},
+ {icon:"🎂",title:"Feliz cumpleaños, mi Geral",type:"letter",text:"Feliz cumpleaños, mi amor. ❤️\n\nHoy quiero celebrar tu vida, esa personita tan especial que tengo la suerte de conocer y querer. Deseo de todo corazón que este nuevo año te regale muchísimas razones para sonreír, oportunidades bonitas y fuerzas para alcanzar cada una de tus metas.\n\nAdmiro mucho la manera en que te esfuerzas, cómo sigues adelante, cómo estudias, trabajas y aun así encuentras la forma de dar cariño a las personas que quieres. Espero que nunca olvides lo capaz, valiosa y maravillosa que eres.\n\nQuiero verte crecer, cumplir tus sueños, conocer lugares nuevos, reír hasta que te duela la pancita y sentirte orgullosa de todo lo que vas logrando. Ojalá la vida te trate con la misma ternura que tú mereces.\n\nY si algún día la felicidad te lleva por un camino distinto al mío, aun así desearé que seas inmensamente feliz. Porque te amo de una manera en la que tu bienestar también importa muchísimo para mí. Pero hoy solo quiero disfrutar de que existes y de poder acompañarte en este pedacito de tu vida.\n\nFeliz cumpleaños, mi princesa. Que nunca te falten motivos para brillar. Te amo millones. 💗"},
+ {icon:"📖",title:"Pequeño manual para querer a Geral",type:"letter",text:"Instrucciones importantes:\n\n1. Recordarle que sus ojitos son preciosos, incluso cuando ella no lo crea.\n2. Hacerla reír siempre que se pueda, porque su sonrisa es de mis cosas favoritas.\n3. Escucharla con atención, incluso cuando solo quiera contarme algo pequeñito de su día.\n4. Abrazarla fuerte y darle muchos besitos.\n5. Apoyarla en sus sueños y celebrar cada logro suyo.\n6. No olvidar nunca que quererla también significa respetarla, cuidarla y desear que sea feliz.\n\nNota: este manual no tiene fecha de vencimiento y se seguirá actualizando con nuevas formas de hacerte feliz. ❤️"},
+ {icon:"💋",title:"Nuestra primera salida",type:"photo",text:"Todavía recuerdo que nuestro plan original era ir al cine, pero al final ni siquiera entramos. Te preocupaba que yo pudiera aburrirme, así que terminamos yendo al Parque de la Exposición.\n\nConversamos muchísimo, hablamos de lo que sentíamos y de si lo que estábamos haciendo estaba bien. Y cuando el sol comenzó a esconderse, llegó ese primer beso que guardo con tanto cariño.\n\nQuizás el plan no salió como lo habíamos imaginado, pero terminó convirtiéndose en uno de mis recuerdos favoritos. A veces lo más bonito aparece cuando las cosas toman otro rumbo. ❤️",image:"assets/foto-dia-11.png"},
+ {icon:"🍫",title:"Un regalo que no viene en una caja",type:"photo",text:"Hay detalles pequeños que para otras personas quizás no significan demasiado, pero que para mí se vuelven especiales porque los comparto contigo.\n\nNo necesito grandes regalos para sentirme afortunado. Me basta con esos momentos sencillos, las ocurrencias, las risas y hasta los pequeños recuerdos que vamos guardando sin darnos cuenta.\n\nLo bonito no está en el objeto, sino en que me recuerda a ti y a nosotros. 💗",image:"assets/foto-dia-12.png"},
+ {icon:"🐒",title:"Pequeñas cosas que me recuerdan a ti",type:"photo",text:"A veces veo algo bonito, un lugar, un objeto o cualquier tontería que me hace pensar: «A Geral le gustaría esto».\n\nCuando no estás conmigo, muchas cosas me hacen recordarte. Y cuando encuentro un lugar bonito o imagino algún plan, casi siempre eres la primera persona con quien quisiera compartirlo.\n\nMe gusta que estés presente hasta en los detalles más inesperados de mis días. ❤️",image:"assets/foto-dia-13.png"},
+ {icon:"🤍",title:"Una promesa para nosotros",type:"letter",text:"No puedo prometerte que todos los días serán perfectos, porque sé que la vida también tiene momentos complicados.\n\nPero sí quiero prometerte que voy a procurar escucharte, respetarte, apoyarte y cuidar lo que estamos construyendo. Quiero que podamos hablar con sinceridad, aprender de nuestros errores y celebrar nuestros avances.\n\nPrometo no dejar de tener detalles contigo, de buscar motivos para hacerte sonreír y de recordarte lo mucho que vales.\n\nY, sobre todo, quiero que nunca dejemos de ser nosotros: dos personas que se acompañan, se impulsan y siguen creciendo. 💗"},
+ {icon:"🎵",title:"Perfect — para mi amor",type:"song",text:"Hay canciones que parecen abrazos hechos música. Quise guardar esta para ti porque me encanta la idea de que, cuando la escuches, puedas sentir un poquito de todo el cariño que te tengo.\n\nOjalá algún día podamos escucharla juntos y convertirla en otro recuerdo bonito de los nuestros.\n\nTe amo, mi vida. 💗",link:"https://open.spotify.com/search/Perfect%20Ed%20Sheeran",qr:"assets/qr-perfect.png",qrLabel:"Escanea para escuchar Perfect"},
+ {icon:"🫂",title:"Para los días difíciles",type:"letter",text:"Mi amor, si hoy tuviste un día pesado, si algo no salió como esperabas o si simplemente te sientes cansada, quiero recordarte que no tienes que poder con todo a cada instante.\n\nEstá bien descansar, respirar y darte un poquito de paciencia. No tienes que demostrarle nada a nadie para merecer cariño.\n\nOjalá pudiera darte un abrazo larguito, llenarte de besitos y hacerte reír un ratito. Estoy orgulloso de ti, incluso en esos días en los que tú sientes que no avanzaste.\n\nTe quiero en tus días felices y también en los que cuestan un poquito más. ❤️"},
+ {icon:"🎬",title:"Otro recuerdo para guardar",type:"video",text:"Un segundo videíto para volver a mirar, sonreír y recordar que nuestra historia está hecha de muchos momentos pequeños que valen muchísimo. ❤️",video:"assets/video-dia-17.mp4"},
+ {icon:"🌙",title:"Mi lugar favorito",type:"photo",text:"Mi lugar favorito no siempre es un sitio exacto. Muchas veces es caminar contigo, estar a tu lado, compartir el silencio o conversar de cualquier cosa.\n\nMe gusta imaginar todos los lugares que todavía nos faltan conocer: pueblitos, rincones bonitos, Tumbes, otros países… Pero creo que lo que más ilusión me hace es poder descubrirlos contigo.\n\nPorque muchos lugares se vuelven especiales por la persona con quien los compartes. 💗",image:"assets/foto-dia-18.png"},
+ {icon:"🐉",title:"Cosas que solo nosotros entendemos",type:"letter",text:"Nuestra rivalidad de Dragon Ball contra Naruto, nuestras discusiones que seguramente nunca tendrán un ganador, las clases de matemática del profesor Tito que hicieron que habláramos cada vez más…\n\nY cómo olvidar que yo soy la espada y tú eres el corazón. ❤️\n\nSon cosas que quizás para los demás no tengan mucho sentido, pero para nosotros tienen una historia detrás. Me encanta que tengamos nuestro propio universo de bromas, recuerdos y palabras que solo nosotros entendemos.\n\nOjalá nunca nos falten esas pequeñas locuras que hacen que lo nuestro sea tan nuestro. 💗"},
+ {icon:"💞",title:"Quisiera que te vieras con mis ojos",type:"photo",text:"Ojalá por un instante pudieras verte como yo te veo.\n\nVerías a una chica preciosa, con una sonrisa que puede cambiarme el día, unos ojitos que me encanta mirar y una personalidad que me enamora cada vez más.\n\nPero también verías mucho más que eso: verías a alguien fuerte, valiosa, capaz, cariñosa y llena de cosas bonitas. No tienes que ser diferente ni cumplir expectativas para ser especial.\n\nMe encantas siendo tú, mi amor. ❤️",image:"assets/foto-dia-20.png"},
+ {icon:"🌟",title:"Estoy orgulloso de ti",type:"letter",text:"Admiro muchísimo tu esfuerzo, mi vida. Sé que no siempre es sencillo estudiar, trabajar, cumplir responsabilidades y seguir persiguiendo tus metas, pero aun así lo haces.\n\nMe gusta ver tus ganas de salir adelante y la manera en que sigues intentando incluso cuando las cosas se ponen difíciles.\n\nQuiero que sepas que no tienes que hacerlo todo perfectamente. Estoy orgulloso de ti por lo que eres, por lo que intentas y por todo lo que estás construyendo.\n\nNunca dejes de creer en ti. Yo voy a estar feliz de verte crecer y alcanzar cada una de tus metas. 💗"},
+ {icon:"💌",title:"Si algún día dudas de nosotros",type:"letter",text:"Si algún día dudas de lo nuestro, quiero que recuerdes todo lo bonito que hemos compartido y las razones por las que elegimos estar aquí.\n\nNo somos perfectos y seguramente tendremos cosas que aprender, pero lo que siento por ti es sincero. Me encanta compartir mis días contigo, escucharte, abrazarte, hacerte reír y descubrir nuevas partes de ti.\n\nNo quiero que tengas que adivinar lo que siento: quiero demostrártelo con mis acciones, con respeto, paciencia, cariño y detalles.\n\nCuando tengas dudas, hablemos. Cuando algo nos duela, cuidemos la forma de tratarnos. Y cuando todo vaya bonito, disfrutémoslo muchísimo.\n\nYo quiero seguir construyendo recuerdos contigo, paso a paso, sin dejar de elegirnos con cariño. Te amo, mi ojitos. ❤️"},
+ {icon:"🎄",title:"Antes de Navidad",type:"letter",text:"Ya estamos llegando al final de este pequeño recorrido. Espero que cada sorpresa te haya sacado una sonrisa y te haya hecho sentir muy querida."},
+ {icon:"🎁",title:"Una sorpresa para Geral",type:"final",text:"Mi amor, llegaste al último día de este pequeño calendario, pero no al final de todo lo bonito que quiero compartir contigo. Preparé este espacio para reunir una carta, fotografías, canciones y un mensaje especial. Quiero que sepas que cada detalle fue pensado para ti. Feliz Navidad, mi vida. ❤️"}
 ];
 
-// =====================================
-// FECHA Y DESBLOQUEO EN PERÚ
-// =====================================
-
-function getPeruDate() {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone:"America/Lima",
-    year:"numeric",
-    month:"2-digit",
-    day:"2-digit"
-  }).formatToParts(new Date());
-
-  const value = type =>
-    parts.find(part => part.type === type).value;
-
-  return {
-    year:Number(value("year")),
-    month:Number(value("month")),
-    day:Number(value("day"))
-  };
+function peruDate(){
+ const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Lima",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+ const get=t=>Number(parts.find(p=>p.type===t).value);
+ return {year:get("year"),month:get("month"),day:get("day")};
 }
-
-function isUnlocked(day) {
-  if (MODO_PRUEBA) return true;
-
-  const now = getPeruDate();
-
-  return now.year === ANIO &&
-         now.month === 12 &&
-         now.day >= day;
+function isUnlocked(day){
+ if(MODO_PRUEBA)return true;
+ const now=peruDate();
+ return now.year===ANIO && now.month===12 && now.day>=day;
 }
-
-// =====================================
-// CREAR LOS 24 REGALOS
-// =====================================
-
-function renderCalendar() {
-  const calendar = document.getElementById("calendar");
-  calendar.innerHTML = "";
-
-  let available = 0;
-
-  surprises.forEach((surprise,index) => {
-    const day = index + 1;
-    const unlocked = isUnlocked(day);
-
-    if (unlocked) available++;
-
-    const button = document.createElement("button");
-    button.className = "day";
-
-    if (unlocked) button.classList.add("opened");
-
-    button.disabled = !unlocked;
-
-    button.innerHTML = `
-      <span class="number">${String(day).padStart(2,"0")}</span>
-      <span class="status">${unlocked ? "🎁 Abrir regalo" : "🔒 Muy pronto"}</span>
-    `;
-
-    button.addEventListener("click", () => {
-      if (isUnlocked(day)) openSurprise(index);
-    });
-
-    calendar.appendChild(button);
-  });
-
-  document.getElementById("progressText").textContent =
-    available + " de 24 regalos disponibles";
-
-  document.getElementById("progressFill").style.width =
-    (available / 24 * 100) + "%";
+function renderCalendar(){
+ const root=document.getElementById("calendar");root.innerHTML="";
+ let available=0;
+ surprises.forEach((item,index)=>{
+  const day=index+1,unlocked=isUnlocked(day);if(unlocked)available++;
+  const button=document.createElement("button");button.className="day"+(unlocked?" opened":"");button.disabled=!unlocked;
+  button.innerHTML=`<span class="number">${String(day).padStart(2,"0")}</span><span class="status">${unlocked?"🎁 Abrir regalo":"🔒 Muy pronto"}</span>`;
+  button.addEventListener("click",()=>{if(isUnlocked(day))openSurprise(index)});
+  root.appendChild(button);
+ });
+ document.getElementById("progressText").textContent=available+" de 24 regalos disponibles";
+ document.getElementById("progressFill").style.width=(available/24*100)+"%";
 }
-
-// =====================================
-// ABRIR UNA SORPRESA
-// =====================================
-
-function openSurprise(index) {
-  const surprise = surprises[index];
-
-  document.getElementById("modalIcon").textContent =
-    surprise.icon;
-
-  document.getElementById("modalTitle").textContent =
-    "Día " + (index + 1) + " · " + surprise.title;
-
-  const content = document.getElementById("modalContent");
-  content.innerHTML = "";
-
-  const paragraph = document.createElement("p");
-  paragraph.textContent = surprise.text;
-  content.appendChild(paragraph);
-
-  if (surprise.image) {
-    const img = document.createElement("img");
-    img.src = surprise.image;
-    img.alt = "Nuestro recuerdo";
-    img.className = "surprise-image";
-    content.appendChild(img);
-  }
-
-  if (surprise.video) {
-    const video = document.createElement("video");
-    video.src = surprise.video;
-    video.controls = true;
-    video.playsInline = true;
-    video.className = "surprise-video";
-    content.appendChild(video);
-  }
-
-  if (surprise.link) {
-    const link = document.createElement("a");
-    link.href = surprise.link;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.className = "song-link";
-    link.textContent = "▶ Escuchar nuestra canción";
-    content.appendChild(link);
-  }
-
-  document.getElementById("modal").classList.add("show");
+function addImage(parent,item){
+ const img=document.createElement("img");img.src=item.image;img.alt="Un recuerdo nuestro";img.className="surprise-image";
+ if(item.polaroid){
+  const frame=document.createElement("div");frame.className="polaroid";frame.appendChild(img);
+  const caption=document.createElement("div");caption.className="polaroid-caption";caption.textContent="Un recuerdo de nosotros ♡";frame.appendChild(caption);parent.appendChild(frame);
+ }else parent.appendChild(img);
 }
-
-function closeModal() {
-  document.getElementById("modal").classList.remove("show");
+function openSurprise(index){
+ const item=surprises[index],content=document.getElementById("modalContent");
+ document.getElementById("modalIcon").textContent=item.icon;
+ document.getElementById("modalTitle").textContent="Día "+(index+1)+" · "+item.title;
+ content.innerHTML="";
+ const paragraph=document.createElement("p");paragraph.textContent=item.text;content.appendChild(paragraph);
+ if(item.image)addImage(content,item);
+ if(item.video){const video=document.createElement("video");video.src=item.video;video.controls=true;video.playsInline=true;video.preload="metadata";video.className="surprise-video";content.appendChild(video);}
+ if(item.link){const link=document.createElement("a");link.href=item.link;link.target="_blank";link.rel="noopener noreferrer";link.className="song-link";link.textContent=item.type==="playlist"?"▶ Abrir nuestra playlist":"▶ Escuchar en Spotify";content.appendChild(link);}
+ if(item.qr){const wrap=document.createElement("div");wrap.className="qr-wrap";const qr=document.createElement("img");qr.src=item.qr;qr.alt="Código QR";wrap.appendChild(qr);const label=document.createElement("small");label.textContent=item.qrLabel||"Escanea el código";wrap.appendChild(label);content.appendChild(wrap);}
+ document.getElementById("modal").classList.add("show");
 }
-
-document.getElementById("modal").addEventListener("click",event => {
-  if (event.target.id === "modal") closeModal();
-});
-
-document.addEventListener("keydown",event => {
-  if (event.key === "Escape") closeModal();
-});
-
-// =====================================
-// NIEVE DECORATIVA
-// =====================================
-
-const snow = document.getElementById("snow");
-
-for (let i = 0; i < 35; i++) {
-  const flake = document.createElement("span");
-  flake.className = "flake";
-  flake.textContent = "❄";
-  flake.style.left = Math.random() * 100 + "%";
-  flake.style.animationDuration =
-    (8 + Math.random() * 12) + "s";
-  flake.style.animationDelay =
-    (Math.random() * 10) + "s";
-  flake.style.fontSize =
-    (8 + Math.random() * 13) + "px";
-
-  snow.appendChild(flake);
-}
-
-// INICIAR CALENDARIO
+function closeModal(){document.getElementById("modal").classList.remove("show");const video=document.querySelector(".surprise-video");if(video)video.pause();}
+document.getElementById("closeButton").addEventListener("click",closeModal);
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+const snow=document.getElementById("snow");
+for(let i=0;i<28;i++){const flake=document.createElement("span");flake.className="flake";flake.textContent="❄";flake.style.left=Math.random()*100+"%";flake.style.animationDuration=(9+Math.random()*12)+"s";flake.style.animationDelay=(Math.random()*10)+"s";flake.style.fontSize=(8+Math.random()*13)+"px";snow.appendChild(flake)}
 renderCalendar();
 </script>
-
 </body>
 </html>
